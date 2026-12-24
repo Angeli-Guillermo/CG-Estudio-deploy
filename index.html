@@ -1555,7 +1555,8 @@
           body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error('status ' + res.status);
-        track('consulta-enviada', { area: payload.area || 'Sin área' });
+        // Si cayó en el campo trampa no hubo envío: no se cuenta como consulta.
+        if (!payload.botField) track('consulta-enviada', { area: payload.area || 'Sin área' });
         showGracias();
       } catch (err) {
         if (btn) { btn.disabled = false; btn.textContent = original; }

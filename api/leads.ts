@@ -23,7 +23,7 @@ export const config = { runtime: 'edge' };
 const AREAS = ['', 'Derecho Civil', 'Derecho Corporativo', 'Derecho Laboral', 'Contratos', 'Otra'];
 // Los mismos topes que los maxlength del formulario en index.html.
 const MAX = { nombre: 100, email: 254, telefono: 40, mensaje: 4000 };
-const MAX_BODY = 20_000;
+const MAX_BODY = 20_000; // bytes
 const EMAIL_RE = /^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]{2,}$/;
 const TIMEOUT_MS = 8_000;
 
@@ -61,6 +61,27 @@ async function sha256(value: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// Lee el cuerpo por partes y corta apenas pasa el tope, sin cargarlo entero en memoria.
+// Devuelve null si es demasiado grande.
+async function readLimited(req: Request, max: number): Promise<string | null> {
+  if (Number(req.headers.get('content-length')) > max) return null;
+  if (!req.body) return '';
+  const reader = req.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== 'POST') {
     return json({ error: 'Method not allowed' }, 405, { Allow: 'POST' });
@@ -79,8 +100,8 @@ export default async function handler(req: Request): Promise<Response> {
 
   let parsed: unknown;
   try {
-    const raw = await req.text();
-    if (raw.length > MAX_BODY) return json({ error: 'La consulta es demasiado larga' }, 413);
+    const raw = await readLimited(req, MAX_BODY);
+    if (raw === null) return json({ error: 'La consulta es demasiado larga' }, 413);
     parsed = JSON.parse(raw);
   } catch {
     return json({ error: 'Body inválido' }, 400);
