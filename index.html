@@ -29,7 +29,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
+  <link rel="preload" as="image" href="img/hero-bg-mobile.webp" type="image/webp" media="(max-width: 480px)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/hero-bg.webp" type="image/webp" media="(min-width: 481px)" fetchpriority="high">
 
   <!-- Structured data: LegalService -->
   <script type="application/ld+json">
@@ -125,7 +131,7 @@
     }
 
     .nav-links a:hover {
-      color: #C9A84C;
+      color: #876D2C;
     }
 
     .cta-button {
@@ -252,7 +258,7 @@
     .whatsapp-popup a:last-child { border-bottom: none; }
     .whatsapp-popup a:hover { background-color: #F5F5F5; }
     .whatsapp-popup a span { font-weight: 600; color: #1A2E4A; font-size: 12px; }
-    .whatsapp-popup a small { color: #777; font-size: 11px; margin-top: 2px; }
+    .whatsapp-popup a small { color: #6B6B6B; font-size: 11px; margin-top: 2px; }
 
     /* TESTIMONIOS */
     .testimonios {
@@ -319,12 +325,12 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #C9A84C;
+      color: #876D2C;
       border: 1px solid #C9A84C;
       padding: 3px 8px;
       margin-bottom: 12px;
     }
-    .pub-card h4 {
+    .pub-card h3 {
       font-family: 'Playfair Display', serif;
       color: #1A2E4A;
       font-size: 17px;
@@ -333,7 +339,7 @@
     }
     .pub-card p {
       font-size: 13px;
-      color: #777;
+      color: #6B6B6B;
       line-height: 1.7;
       margin-bottom: 16px;
     }
@@ -515,6 +521,14 @@
       color: #1A2E4A;
     }
 
+    @media (max-width: 480px) {
+      .hero {
+        background-image:
+          linear-gradient(to bottom, rgba(26,46,74,0.78) 0%, rgba(26,46,74,0.85) 100%),
+          url('img/hero-bg-mobile.webp');
+      }
+    }
+
     /* QUIÉNES SOMOS */
     .about {
       padding: 60px 0 20px;
@@ -537,7 +551,7 @@
       border-left: 4px solid #C9A84C;
     }
 
-    .about-highlight h4 {
+    .about-highlight h3 {
       font-family: 'Playfair Display', serif;
       color: #1A2E4A;
       font-size: 16px;
@@ -660,7 +674,7 @@
       font-weight: 600;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      color: #C9A84C;
+      color: #876D2C;
     }
 
     /* EXPLICACIÓN ESTUDIO */
@@ -735,6 +749,27 @@
       font-size: 14px;
       color: #555555;
       line-height: 1.6;
+    }
+
+    .area-card { display: flex; flex-direction: column; }
+    .area-card p { margin-bottom: 20px; }
+    .area-link {
+      margin-top: auto; align-self: center; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em; color: #876D2C;
+      text-decoration: none; border-bottom: 1.5px solid #C9A84C; padding: 6px 0 2px;
+    }
+    .area-link:hover { color: #1A2E4A; border-color: #1A2E4A; }
+
+    /* PASOS DE LA CONSULTA */
+    .steps { list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 700px; margin: 0 auto 40px; }
+    .steps li { counter-increment: paso; color: #EDE7D9; font-size: 13.5px; }
+    .steps li::before { content: counter(paso); display: block; width: 34px; height: 34px; margin: 0 auto 10px; border: 1px solid #C9A84C; border-radius: 50%; line-height: 32px; color: #C9A84C; font-weight: 600; }
+    @media (max-width: 768px) { .steps { grid-template-columns: 1fr; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
     }
 
     /* UBA */
@@ -1042,7 +1077,7 @@
   <div class="container">
     <nav>
       <a href="#" class="logo">CG Estudio Asociados</a>
-      <button class="hamburger" id="hamburger" aria-label="Menú">
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menú" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="nav-links">
@@ -1061,8 +1096,8 @@
   <div class="container">
     <div class="hero-badge">Docentes Activos · Facultad de Derecho · UBA</div>
     <h1>Excelencia Jurídica<br>con Respaldo Académico</h1>
-    <p class="hero-subtitle">Asesoramiento en derecho civil, corporativo, laboral y contratos, a cargo de socios que enseñan estas materias en la Facultad de Derecho de la UBA.</p>
-    <a href="#contacto" class="hero-cta-btn">Agendar Consulta</a>
+    <p class="hero-subtitle">Abogados en CABA para personas y empresas. Derecho civil, corporativo, laboral y contratos, a cargo de socios que enseñan en la Facultad de Derecho de la UBA.</p>
+    <a href="#contacto" class="hero-cta-btn">Solicitar consulta</a>
   </div>
   <a href="#quienes" class="hero-scroll">
     <span>Ver más</span>
@@ -1161,19 +1196,19 @@
     <div class="highlights-grid">
       <div class="about-highlight reveal">
         <div>
-          <h4>⚖️ Compromiso</h4>
+          <h3>⚖️ Compromiso</h3>
           <p>Atención personalizada y clara, sin jerga innecesaria. El saber al servicio del cliente.</p>
         </div>
       </div>
       <div class="about-highlight reveal reveal-delay-1">
         <div>
-          <h4>📚 Autoridad</h4>
+          <h3>📚 Autoridad</h3>
           <p>Formación continua en la UBA y publicaciones académicas que respaldan nuestro criterio jurídico.</p>
         </div>
       </div>
       <div class="about-highlight reveal reveal-delay-2">
         <div>
-          <h4>💼 Experiencia</h4>
+          <h3>💼 Experiencia</h3>
           <p>Más de 15 años asistiendo a clientes en las áreas más complejas del derecho argentino.</p>
         </div>
       </div>
@@ -1189,21 +1224,25 @@
       <div class="area-card reveal">
         <h3>Derecho Civil</h3>
         <p>Sucesiones, divorcios, daños y perjuicios, contratos civiles, resolución de conflictos patrimoniales.</p>
+        <a class="area-link" href="#contacto" data-area="Derecho Civil">Consultar por Civil →</a>
       </div>
 
       <div class="area-card reveal reveal-delay-1">
         <h3>Derecho Corporativo</h3>
         <p>Constitución de sociedades, fusiones y adquisiciones, gobiernos corporativos, resolución de conflictos entre socios.</p>
+        <a class="area-link" href="#contacto" data-area="Derecho Corporativo">Consultar por sociedades →</a>
       </div>
 
       <div class="area-card reveal reveal-delay-2">
         <h3>Derecho Laboral</h3>
         <p>Conflictos laborales, negociación de convenios, despidos, resolución ante el Ministerio de Trabajo.</p>
+        <a class="area-link" href="#contacto" data-area="Derecho Laboral">Consultar por Laboral →</a>
       </div>
 
       <div class="area-card reveal reveal-delay-3">
         <h3>Contratos</h3>
         <p>Redacción, revisión y negociación de contratos civiles y comerciales, resolución de conflictos contractuales y asesoramiento en su cumplimiento.</p>
+        <a class="area-link" href="#contacto" data-area="Contratos">Consultar contratos →</a>
       </div>
     </div>
   </div>
@@ -1216,18 +1255,18 @@
     <div class="pub-grid">
       <div class="pub-card reveal">
         <span class="pub-tag">Derecho Constitucional</span>
-        <h4>El nombramiento de jueces por el Poder Ejecutivo durante el receso del Poder Legislativo</h4>
+        <h3>El nombramiento de jueces por el Poder Ejecutivo durante el receso del Poder Legislativo</h3>
         <p>Análisis del art. 99 inc. 19 de la Constitución Nacional a la luz del decreto presidencial que designó jueces de la Corte Suprema durante el receso del Congreso, en comparación con la jurisprudencia de la Corte Suprema de EE.UU. sobre la cláusula equivalente.</p>
         <p class="pub-autor">Joaquín E. Goldaracena · La Ley Online, 2016 (Cita: AR/DOC/133/2016)</p>
-        <a class="pub-link" href="publicaciones/goldaracena-nombramiento-jueces-receso-legislativo-2016.pdf" target="_blank" rel="noopener">Leer publicación →</a>
+        <a class="pub-link" href="publicaciones/goldaracena-nombramiento-jueces-receso-legislativo-2016.pdf" target="_blank" rel="noopener">Leer publicación (PDF) →</a>
       </div>
 
       <div class="pub-card reveal reveal-delay-1">
         <span class="pub-tag">Derecho Administrativo</span>
-        <h4>La servidumbre administrativa de paso de gasoducto</h4>
+        <h3>La servidumbre administrativa de paso de gasoducto</h3>
         <p>Precisiones sobre la prescripción aplicable a los créditos por el canon que las licenciatarias de transporte de gas deben abonar a los propietarios de los fundos afectados por la servidumbre administrativa de paso de gasoducto (Ley 24.076).</p>
         <p class="pub-autor">Joaquín E. Goldaracena · elDial.com, 2011</p>
-        <a class="pub-link" href="https://www.eldial.com/nuevo/nuevo_diseno/v2/doctrina2.asp?id=5757&base=50&id_publicar=&fecha_publicar=08/07/2011&indice=doctrina&suple=Derecho%20Administrativo" target="_blank" rel="noopener">Leer publicación →</a>
+        <a class="pub-link" href="https://www.eldial.com/nuevo/nuevo_diseno/v2/doctrina2.asp?id=5757&base=50&id_publicar=&fecha_publicar=08/07/2011&indice=doctrina&suple=Derecho%20Administrativo" target="_blank" rel="noopener">Ver publicación en elDial →</a>
       </div>
     </div>
   </div>
@@ -1303,7 +1342,10 @@
       .cg-form input:focus, .cg-form select:focus, .cg-form textarea:focus {
         outline: none; border-color: #C9A84C; box-shadow: 0 0 0 3px rgba(201,168,76,0.18);
       }
-      .cg-form textarea { min-height: 130px; resize: vertical; }
+      .cg-form textarea { min-height: 130px; resize: vertical; margin-bottom: 8px; }
+      .cg-form .field-hint { font-size: 12.5px; color: #cdd4de; margin-bottom: 18px; }
+      .cg-form .form-error { background: #fff; color: #8a1f1f; border-left: 4px solid #b3261e; padding: 12px 16px; margin-top: 16px; font-size: 14px; }
+      .cg-form .form-error[hidden] { display: none; }
       .cg-form button {
         background: #C9A84C; color: #1A2E4A; border: none; border-radius: 8px;
         padding: 15px 36px; font-family: inherit; font-size: 15px; font-weight: 600;
@@ -1318,24 +1360,30 @@
       .cg-form .consent a { color: #C9A84C; text-decoration: underline; }
     </style>
 
-    <form class="cg-form" name="contacto" method="POST">
-      <p class="hp"><label>No completar: <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
+    <ol class="steps">
+      <li>Elegí el área de tu consulta.</li>
+      <li>Contanos en pocas líneas qué necesitás.</li>
+      <li>Te contactamos para coordinar la consulta.</li>
+    </ol>
+
+    <form class="cg-form" name="contacto" method="POST" data-clarity-mask="true">
+      <p class="hp" aria-hidden="true"><label>No completar: <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
 
       <div class="row">
         <div>
           <label for="cg-nombre">Nombre y apellido<span class="req">*</span></label>
-          <input id="cg-nombre" type="text" name="nombre" required autocomplete="name">
+          <input id="cg-nombre" type="text" name="nombre" required maxlength="100" autocomplete="name">
         </div>
         <div>
           <label for="cg-email">Email<span class="req">*</span></label>
-          <input id="cg-email" type="email" name="email" required autocomplete="email">
+          <input id="cg-email" type="email" name="email" required maxlength="254" autocomplete="email">
         </div>
       </div>
 
       <div class="row">
         <div>
           <label for="cg-tel">Teléfono / WhatsApp</label>
-          <input id="cg-tel" type="tel" name="telefono" autocomplete="tel">
+          <input id="cg-tel" type="tel" name="telefono" maxlength="40" autocomplete="tel">
         </div>
         <div>
           <label for="cg-area">Área de consulta</label>
@@ -1351,7 +1399,8 @@
       </div>
 
       <label for="cg-msg">Contanos tu caso<span class="req">*</span></label>
-      <textarea id="cg-msg" name="mensaje" required placeholder="Describí brevemente tu consulta…"></textarea>
+      <textarea id="cg-msg" name="mensaje" required maxlength="4000" aria-describedby="cg-msg-aviso" placeholder="Describí en general tu consulta…"></textarea>
+      <p class="field-hint" id="cg-msg-aviso">Contanos solo lo general. No incluyas DNI, números de expediente, datos sensibles ni información confidencial: eso lo vemos después, en la consulta.</p>
 
       <div class="consent">
         <input id="cg-consent" type="checkbox" name="consentimiento" value="si" required>
@@ -1359,7 +1408,8 @@
       </div>
 
       <button type="submit">Enviar Consulta</button>
-      <p class="form-note">Te respondemos a la brevedad. Tus datos se usan únicamente para responder esta consulta y no se comparten con terceros.</p>
+      <p class="form-error" role="alert" hidden></p>
+      <p class="form-note">Te respondemos a la brevedad. Tus datos se usan únicamente para responder esta consulta; el envío lo procesan nuestros proveedores de alojamiento y correo (Vercel y Resend).</p>
     </form>
   </div>
 </section>
@@ -1386,7 +1436,7 @@
         <h4>Contacto</h4>
         <p>📍 Ciudad Autónoma de Buenos Aires</p>
         <a href="mailto:cg.estudio.asociados@gmail.com">cg.estudio.asociados@gmail.com</a>
-        <a href="#contacto">Agendar Consulta</a>
+        <a href="#contacto">Solicitar consulta</a>
       </div>
     </div>
 
@@ -1411,7 +1461,7 @@
       <small>11 6121-1149</small>
     </a>
   </div>
-  <button class="whatsapp-main-btn" id="waBtn" aria-label="WhatsApp">
+  <button type="button" class="whatsapp-main-btn" id="waBtn" aria-label="WhatsApp" aria-expanded="false" aria-controls="waPopup">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
@@ -1419,31 +1469,42 @@
 </div>
 
 <script>
-  // Hamburguesa
+  // Menú móvil y WhatsApp flotante
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('nav-links');
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    navLinks.classList.toggle('open');
-  });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      navLinks.classList.remove('open');
-    });
-  });
-
-  // WhatsApp flotante
   const waBtn = document.getElementById('waBtn');
   const waPopup = document.getElementById('waPopup');
-  waBtn.addEventListener('click', () => {
-    waPopup.classList.toggle('open');
-  });
+  const setMenu = (open) => {
+    hamburger.classList.toggle('open', open);
+    navLinks.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  };
+  const setWa = (open) => {
+    waPopup.classList.toggle('open', open);
+    waBtn.setAttribute('aria-expanded', String(open));
+  };
+  hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  waBtn.addEventListener('click', () => setWa(!waPopup.classList.contains('open')));
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.whatsapp-float')) {
-      waPopup.classList.remove('open');
-    }
+    if (!e.target.closest('.whatsapp-float')) setWa(false);
   });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (waPopup.classList.contains('open')) { setWa(false); waBtn.focus(); }
+    else if (navLinks.classList.contains('open')) { setMenu(false); hamburger.focus(); }
+  });
+
+  // Medición sin datos personales: solo qué botón se usó y el área elegida de la lista.
+  const track = (name, data) => { try { window.umami && window.umami.track(name, data); } catch (e) {} };
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a =>
+    a.addEventListener('click', () => track('whatsapp', { numero: a.href.endsWith('3149') ? 'Joaquin' : 'Vanina' })));
+  document.querySelectorAll('.area-link').forEach(a =>
+    a.addEventListener('click', () => {
+      const select = document.getElementById('cg-area');
+      if (select) select.value = a.dataset.area;
+      track('consultar-area', { area: a.dataset.area });
+    }));
 
   // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
@@ -1463,14 +1524,19 @@
     const showGracias = () => {
       const ok = document.createElement('div');
       ok.style.cssText = 'max-width:640px;margin:48px auto 0;padding:28px 32px;border-radius:12px;background:#f3f8f2;border:1px solid #cfe6cb;text-align:center;color:#1A2E4A;';
-      ok.innerHTML = '<div style="font-size:34px;margin-bottom:8px;">✓</div><h3 style="margin:0 0 8px;color:#1A2E4A;">¡Gracias por tu consulta!</h3><p style="margin:0;color:#555;">Recibimos tu mensaje y te vamos a responder a la brevedad.</p>';
+      ok.setAttribute('role', 'status');
+      ok.tabIndex = -1;
+      ok.innerHTML = '<div style="font-size:34px;margin-bottom:8px;" aria-hidden="true">✓</div><h3 style="margin:0 0 8px;color:#1A2E4A;">¡Gracias por tu consulta!</h3><p style="margin:0;color:#555;">Recibimos tu mensaje y te vamos a responder a la brevedad.</p>';
       cgForm.replaceWith(ok);
-      document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+      ok.scrollIntoView({ block: 'center' });
+      ok.focus({ preventScroll: true });
     };
     cgForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = cgForm.querySelector('button[type="submit"]');
       const original = btn ? btn.textContent : '';
+      const errorBox = cgForm.querySelector('.form-error');
+      errorBox.hidden = true;
       if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
       try {
         const fd = new FormData(cgForm);
@@ -1489,10 +1555,15 @@
           body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error('status ' + res.status);
+        // Si cayó en el campo trampa no hubo envío: no se cuenta como consulta.
+        if (!String(payload.botField || '').trim()) track('consulta-enviada', { area: payload.area || 'Sin área' });
         showGracias();
       } catch (err) {
         if (btn) { btn.disabled = false; btn.textContent = original; }
-        alert('No pudimos enviar tu consulta. Por favor, escribinos por WhatsApp o a cg.estudio.asociados@gmail.com.');
+        errorBox.textContent = err.message === 'status 400'
+          ? 'Revisá los datos (en especial el email) y volvé a intentar.'
+          : 'No pudimos enviar tu consulta. Por favor, escribinos por WhatsApp o a cg.estudio.asociados@gmail.com.';
+        errorBox.hidden = false;
       }
     });
   }
