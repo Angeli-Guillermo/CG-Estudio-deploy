@@ -1556,7 +1556,7 @@
         });
         if (!res.ok) throw new Error('status ' + res.status);
         // Si cayó en el campo trampa no hubo envío: no se cuenta como consulta.
-        if (!payload.botField) track('consulta-enviada', { area: payload.area || 'Sin área' });
+        if (!String(payload.botField || '').trim()) track('consulta-enviada', { area: payload.area || 'Sin área' });
         showGracias();
       } catch (err) {
         if (btn) { btn.disabled = false; btn.textContent = original; }
