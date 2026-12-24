@@ -32,7 +32,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
+    <style>.reveal { opacity: 1 !important; transform: none !important; }    .area-more { margin: 0 0 14px; }
+    .area-more summary { cursor: pointer; font-size: 13px; font-weight: 600; text-decoration: underline; }
+    .area-card .area-more p { margin: 10px 0 0; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
   </noscript>
   <link rel="preload" as="image" href="img/hero-bg-mobile.webp" type="image/webp" media="(max-width: 480px)" fetchpriority="high">
   <link rel="preload" as="image" href="img/hero-bg.webp" type="image/webp" media="(min-width: 481px)" fetchpriority="high">
@@ -1224,24 +1228,40 @@
       <div class="area-card reveal">
         <h3>Derecho Civil</h3>
         <p>Sucesiones, divorcios, daños y perjuicios, contratos civiles, resolución de conflictos patrimoniales.</p>
+        <details class="area-more">
+          <summary>Ver más<span class="visually-hidden"> sobre Derecho Civil</span></summary>
+          <p>Acompañamos a personas y familias en sucesiones, divorcios, reclamos por daños y perjuicios, contratos civiles y conflictos patrimoniales. Contanos tu situación en términos generales y coordinamos una consulta para estudiarla.</p>
+        </details>
         <a class="area-link" href="#contacto" data-area="Derecho Civil">Consultar por Civil →</a>
       </div>
 
       <div class="area-card reveal reveal-delay-1">
         <h3>Derecho Corporativo</h3>
         <p>Constitución de sociedades, fusiones y adquisiciones, gobiernos corporativos, resolución de conflictos entre socios.</p>
+        <details class="area-more">
+          <summary>Ver más<span class="visually-hidden"> sobre Derecho Corporativo</span></summary>
+          <p>Asesoramos a empresas y socios en la constitución de sociedades, fusiones y adquisiciones, gobierno corporativo y conflictos entre socios.</p>
+        </details>
         <a class="area-link" href="#contacto" data-area="Derecho Corporativo">Consultar por sociedades →</a>
       </div>
 
       <div class="area-card reveal reveal-delay-2">
         <h3>Derecho Laboral</h3>
         <p>Conflictos laborales, negociación de convenios, despidos, resolución ante el Ministerio de Trabajo.</p>
+        <details class="area-more">
+          <summary>Ver más<span class="visually-hidden"> sobre Derecho Laboral</span></summary>
+          <p>Asesoramos en conflictos laborales, despidos, negociación de convenios y presentaciones ante el Ministerio de Trabajo.</p>
+        </details>
         <a class="area-link" href="#contacto" data-area="Derecho Laboral">Consultar por Laboral →</a>
       </div>
 
       <div class="area-card reveal reveal-delay-3">
         <h3>Contratos</h3>
         <p>Redacción, revisión y negociación de contratos civiles y comerciales, resolución de conflictos contractuales y asesoramiento en su cumplimiento.</p>
+        <details class="area-more">
+          <summary>Ver más<span class="visually-hidden"> sobre Contratos</span></summary>
+          <p>Redactamos, revisamos y negociamos contratos civiles y comerciales, asesoramos sobre su cumplimiento e intervenimos cuando surge un conflicto.</p>
+        </details>
         <a class="area-link" href="#contacto" data-area="Contratos">Consultar contratos →</a>
       </div>
     </div>
